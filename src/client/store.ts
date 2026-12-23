@@ -21,12 +21,7 @@ import type { Sample } from "../shared/sample.ts";
 import type { Snapshot, WsMessage } from "../shared/socket.ts";
 
 export type Page =
-  | "monitor"
-  | "requests"
-  | "models"
-  | "server"
-  | "scorecard"
-  | "run";
+  "monitor" | "requests" | "models" | "server" | "scorecard" | "run";
 export type Connection = "connecting" | "live" | "reconnecting";
 
 // one bundle serves every path; the page is the one the path names

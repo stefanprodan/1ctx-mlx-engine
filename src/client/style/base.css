@@ -170,6 +170,10 @@
   .btn:hover {
     background: var(--control-hover);
   }
+  .btn:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+  }
   .btn > svg {
     width: 13px;
     height: 13px;
@@ -207,10 +211,6 @@
     background: var(--accent);
     border-color: var(--accent);
     color: var(--on-accent);
-  }
-  .btn:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 1px;
   }
 
   .card {
@@ -315,6 +315,10 @@
     background: var(--control);
     color: var(--fg);
   }
+  .ibtn:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+  }
   .ibtn.danger:hover {
     background: var(--bad-wash);
     border-color: var(--bad-line);
@@ -334,10 +338,6 @@
   .ibtn:disabled:hover {
     background: transparent;
     color: var(--dim);
-  }
-  .ibtn:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 1px;
   }
 
   /* runtime facts: two label/value columns, engine left, host right */

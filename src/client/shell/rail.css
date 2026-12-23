@@ -243,15 +243,15 @@
     color: var(--rail-fg);
     text-align: left;
   }
-  .rail .rail-menu-item:hover:not(:disabled) {
-    background: var(--rail-hover);
-  }
   .rail-menu-item svg {
     color: var(--rail-dim);
   }
   .rail .rail-menu-item:disabled {
     color: var(--rail-faint);
     cursor: default;
+  }
+  .rail .rail-menu-item:hover:not(:disabled) {
+    background: var(--rail-hover);
   }
   /* the theme's switch at the end of its row, 1ctx's */
   .rail-menu-switch {

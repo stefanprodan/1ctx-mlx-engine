@@ -4,11 +4,7 @@
 // A model download as the routes and the socket report it.
 
 export type DownloadStatus =
-  | "queued"
-  | "running"
-  | "done"
-  | "failed"
-  | "cancelled";
+  "queued" | "running" | "done" | "failed" | "cancelled";
 
 export type Download = {
   id: number;

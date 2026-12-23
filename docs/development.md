@@ -1,6 +1,6 @@
 # Development
 
-Bun 1.4 or newer and macOS 26 or newer on Apple Silicon. The binary
+Bun 1.5 or newer and macOS 26 or newer on Apple Silicon. The binary
 checks the macOS major at normal startup and during `service install`.
 `--once` remains available for parser and engine probes without that startup
 check.

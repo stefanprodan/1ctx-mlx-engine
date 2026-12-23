@@ -20,12 +20,7 @@ export type Capability =
 // request a sample credits, the engine's default, the daily driver, the
 // benchmark) takes chat models only.
 export type ModelKind =
-  | "chat"
-  | "embedding"
-  | "decision"
-  | "transcription"
-  | "media"
-  | "other";
+  "chat" | "embedding" | "decision" | "transcription" | "media" | "other";
 
 const MEDIA = ["image", "audio", "music", "video", "3d"];
 
