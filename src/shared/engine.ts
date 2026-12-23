@@ -88,10 +88,7 @@ export type OperationKind =
 
 // "restarting" is the swap: from there on cancel is refused.
 export type OperationPhase =
-  | "downloading"
-  | "verifying"
-  | "unpacking"
-  | "restarting";
+  "downloading" | "verifying" | "unpacking" | "restarting";
 
 export type Operation = {
   kind: OperationKind;

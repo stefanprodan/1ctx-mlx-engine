@@ -10,13 +10,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
 
 export type Rule =
-  | "boundary"
-  | "web"
-  | "cycle"
-  | "lines"
-  | "extension"
-  | "dynamic"
-  | "css";
+  "boundary" | "web" | "cycle" | "lines" | "extension" | "dynamic" | "css";
 export type Violation = { rule: Rule; file: string; detail: string };
 
 export const MAX_LINES = 500;
