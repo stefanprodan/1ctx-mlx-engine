@@ -131,10 +131,10 @@ export function optionsToArgs(options: Options): string[] {
   ];
   if (options.listen) args.push("--listen", formatListen(options.listen));
   if (options.hotMax !== null) {
-    args.push("--hot-cache-max", String(options.hotMax));
+    args.push("--hot-cache-max", `${options.hotMax}B`);
   }
   if (options.diskMax !== null) {
-    args.push("--disk-cache-max", String(options.diskMax));
+    args.push("--disk-cache-max", `${options.diskMax}B`);
   }
   args.push("--log-file", options.logFile);
   return args;

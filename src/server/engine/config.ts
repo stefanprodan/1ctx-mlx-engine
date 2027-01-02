@@ -11,14 +11,15 @@ import type {
 } from "../../shared/engine.ts";
 import type { CacheLimits } from "../../shared/models.ts";
 
-// mlx-serve's own size grammar (parseSizeArg in main.zig): <n>{KB,MB,GB},
-// a bare number of bytes, or "0"/"off". Binary units, as the engine uses.
+// mlx-serve's own size grammar (parseSizeArg in cli.zig): <n>{KB,MB,GB,B},
+// the unit all upper or all lower case and next to the number, or
+// "0"/"off". Binary units, as the engine uses. A bare number is refused
+// though the engine takes it: bytes until 27.1, GB since.
 export function parseSize(s: string): number | null {
-  const v = s.trim();
-  if (v === "off" || v === "0") return 0;
-  const m = /^(\d+)\s*(KB|MB|GB|B)?$/i.exec(v);
+  if (s === "off" || s === "0") return 0;
+  const m = /^(\d+)(KB|MB|GB|B|kb|mb|gb|b)$/.exec(s);
   if (!m) return null;
-  const unit = (m[2] ?? "B").toUpperCase();
+  const unit = m[2].toUpperCase();
   const mult = { B: 1, KB: 1024, MB: 1024 ** 2, GB: 1024 ** 3 }[unit] ?? 1;
   return Number(m[1]) * mult;
 }
@@ -107,8 +108,7 @@ function addValue(args: string[], flag: string, value: string | number | null) {
   if (value !== null) args.push(flag, String(value));
 }
 
-// Flag names and defaults were checked against mlx-serve 26.9.2 --help on
-// 2026-09-20. The binary path is supplied separately by the plist.
+// Flag names and defaults were checked against mlx-serve 27.1.1 --help. The binary path is supplied separately by the plist.
 export function configToArgs(config: EngineConfig, logFile: string): string[] {
   const args = [
     "--serve",
@@ -231,7 +231,7 @@ export function validateConfig(
     ["prefixCacheDisk", config.prefixCacheDisk],
   ] as const) {
     if (value !== null && parseSize(value) === null) {
-      issue(issues, field, "Use bytes or a size ending in KB, MB, or GB.");
+      issue(issues, field, "Use off or a size with its unit, like 16GB.");
     }
   }
   if (
@@ -242,7 +242,7 @@ export function validateConfig(
     issue(
       issues,
       "maxResidentMem",
-      "Use auto, bytes, or a size ending in KB, MB, or GB.",
+      "Use auto or a size with its unit, like 16GB.",
     );
   }
   if (!validInteger(config.prefixCacheEntries, 0)) {
@@ -313,7 +313,7 @@ const quoteArg = (token: string) =>
     : `"${token.replace(/(["\\])/g, "\\$1")}"`;
 
 const HOSTS = new Set<string>(["127.0.0.1", "0.0.0.0"]);
-const KV_QUANTS = new Set<string>(["off", "4", "8", "turbo2", "turbo4"]);
+const KV_QUANTS = new Set<string>(["off", "4", "8", "sym8gs16"]);
 const LOG_LEVELS = new Set<string>(["debug", "info", "warn", "error"]);
 
 // configToArgs read backwards, for adopting our own LaunchAgent when its

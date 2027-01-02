@@ -38,7 +38,7 @@ function engineConfig(value: unknown): EngineConfig {
     !nullableStrings.every(nullableString) ||
     !nullableNumbers.every(nullableNumber) ||
     !booleans.every((name) => typeof config[name] === "boolean") ||
-    !["off", "4", "8", "turbo2", "turbo4"].includes(config.kvQuant as string) ||
+    !["off", "4", "8", "sym8gs16"].includes(config.kvQuant as string) ||
     !["debug", "info", "warn", "error"].includes(config.logLevel as string) ||
     !Array.isArray(config.extraArgs) ||
     !config.extraArgs.every((item) => typeof item === "string")

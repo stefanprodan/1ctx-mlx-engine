@@ -243,6 +243,17 @@ describe("tiles", () => {
     expect(local.value).toBe("10");
     expect(local.bar).toEqual({ pct: 50, level: "", off: false });
     expect(local.sub).toEqual(["of 20 GB per model"]);
+    // nothing resident: the directories share one budget
+    const three = [1, 2, 3].map((n) => ({
+      bytes: 5 * GB,
+      path: `${n}`,
+      modelId: null,
+    }));
+    const shared = byKey(
+      tiles(initialTiles, sample({ disk: three }), null, limits, true),
+      "ssd",
+    );
+    expect(shared.sub).toEqual(["of 20 GB for 3 model dirs"]);
     const noLimit = byKey(
       tiles(initialTiles, sample({ disk }), null, null, true),
       "ssd",
@@ -291,8 +302,10 @@ describe("tiles on a recorded engine reading", () => {
       { model: "a", bytes: 10 * GB, path: "" },
       { model: "b", bytes: 5 * GB, path: "" },
     ] as never;
+    // one resident model: its own budget and the one the rest share
+    const models = [{ loaded: true, capabilities: ["chat"] }] as never;
     const two = byKey(
-      tiles(initialTiles, sample({ disk }), null, limits, true),
+      tiles(initialTiles, sample({ disk, models }), null, limits, true),
       "ssd",
     );
     expect(two.value).toBe("15");
