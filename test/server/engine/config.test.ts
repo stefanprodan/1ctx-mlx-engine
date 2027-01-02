@@ -219,6 +219,21 @@ describe("managed engine configuration", () => {
     ]);
   });
 
+  test("refuses a size without a unit in every size field", () => {
+    const found = issues(
+      config({
+        prefixCacheMem: "16",
+        prefixCacheDisk: "50",
+        maxResidentMem: "80",
+      }),
+    );
+    expect(found.map((item) => item.field)).toEqual([
+      "prefixCacheMem",
+      "prefixCacheDisk",
+      "maxResidentMem",
+    ]);
+  });
+
   test("accepts auto for maximum resident memory", () => {
     expect(issues(config({ maxResidentMem: "auto" }))).toEqual([]);
     expect(
@@ -254,10 +269,14 @@ describe("launch configuration", () => {
     expect(parseSize("16GB")).toBe(16 * GiB);
     expect(parseSize("512mb")).toBe(512 * 1024 ** 2);
     expect(parseSize("8KB")).toBe(8192);
-    expect(parseSize("4096")).toBe(4096);
+    expect(parseSize("4096B")).toBe(4096);
     expect(parseSize("off")).toBe(0);
     expect(parseSize("0")).toBe(0);
-    expect(parseSize("16 GB")).toBe(16 * GiB);
+    // bytes until 27.1, GB since, so neither is assumed
+    expect(parseSize("4096")).toBeNull();
+    // the engine exits on these
+    expect(parseSize("16 GB")).toBeNull();
+    expect(parseSize("16Gb")).toBeNull();
     expect(parseSize("lots")).toBeNull();
     expect(parseSize("GB")).toBeNull();
   });

@@ -1,5 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import {
+  linkSync,
   mkdirSync,
   mkdtempSync,
   rmSync,
@@ -96,6 +97,22 @@ describe("null probes", () => {
 });
 
 describe("cacheDirSizes", () => {
+  test("a file hard-linked into two entries counts once", async () => {
+    const root = mkdtempSync(join(tmpdir(), "1ctx-mlx-engine-disk-"));
+    try {
+      mkdirSync(join(root, "fp-a", "e1"), { recursive: true });
+      mkdirSync(join(root, "fp-a", "e2"));
+      const chunk = join(root, "fp-a", "e1", "c0.safetensors");
+      writeFileSync(chunk, Buffer.alloc(100_000, 1));
+      const [one] = await cacheDirSizes([root]);
+      linkSync(chunk, join(root, "fp-a", "e2", "c0.safetensors"));
+      const [two] = await cacheDirSizes([root]);
+      expect(two.bytes).toBe(one.bytes);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+
   test("one entry per child dir, allocated bytes, links skipped", async () => {
     const root = mkdtempSync(join(tmpdir(), "1ctx-mlx-engine-disk-"));
     try {

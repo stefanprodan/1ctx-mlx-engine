@@ -253,8 +253,12 @@ export function tiles(
   const cache = s.engineUp ? size(s.mem.hotCacheEst) : null;
   const ssd = s.disk.reduce((n, d) => n + d.bytes, 0);
   const dirs = s.disk.length;
+  // a resident model keeps its directory to one budget, and the directories
+  // of all the others share one more, trimmed when a model loads
   const ssdMax =
-    limits && limits.diskBytes > 0 ? limits.diskBytes * Math.max(1, dirs) : 0;
+    limits && limits.diskBytes > 0
+      ? limits.diskBytes * Math.max(1, Math.min(dirs, loaded + 1))
+      : 0;
   const ssdSize = engineLocal ? size(ssd) : null;
   const eff = num(m.lastCacheTok);
   const mem = size(s.mem.procFootprint);

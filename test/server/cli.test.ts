@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import { describe, expect, test } from "bun:test";
-import { parseCli } from "../../src/server/cli.ts";
+import { optionsToArgs, parseCli } from "../../src/server/cli.ts";
 
 function error(argv: string[]): string {
   const result = parseCli(argv);
@@ -52,6 +52,15 @@ describe("parseCli", () => {
     expect(error(["--retention=nope"])).toBe(
       "--retention must be a positive number of days: nope",
     );
+  });
+
+  test("the cache sizes survive the service's own arguments", () => {
+    const first = parseCli(["--hot-cache-max=16GB", "--disk-cache-max=off"]);
+    if (first.kind !== "run") throw new Error(first.kind);
+    const again = parseCli(optionsToArgs(first.options));
+    if (again.kind !== "run") throw new Error(again.kind);
+    expect(again.options.hotMax).toBe(16 * 1024 ** 3);
+    expect(again.options.diskMax).toBe(0);
   });
 
   test("validates cache sizes", () => {

@@ -462,7 +462,16 @@ tab.
   (`scheduler.zig` at 0897f01). The adapter reads them from the plist's
   ProgramArguments, and `/props` reports what the running process actually
   uses (`settings.prefix_cache`); the tiles multiply the budget by the resident model count
-  (hot) and the tier dir count (SSD).
+  (hot), and by the resident models plus one, capped at the tier dir count
+  (SSD): the directories of models not resident share one budget, trimmed
+  when a model loads. The tier hard-links a chunk into several entries.
+- A size flag without a unit is GB since 27.1.1 and was bytes before, so
+  `parseSize` refuses one.
+- mlx-serve binds `127.0.0.1` by default since 27.1.1; the manager always
+  passes `--host`. It answers 403 to a request with an unknown `Origin`,
+  and to a browser's user agent under a public host name
+  (`browserVerdict` in `src/host/http/auth.zig`, `--allow-origins`). The
+  adapter's requests carry neither.
 - The hot cache evicts per workload since 26.9.2, keyed by
   `prompt_cache_key`, so one client's batch evicts its own entries first.
 - Host memory on macOS: `free` is small by design; free + inactive is the

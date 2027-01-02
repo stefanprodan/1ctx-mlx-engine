@@ -6,7 +6,7 @@
 // bodies the management routes take. Types only, so the page can import
 // it without dragging the manager into the bundle.
 
-export type KvQuant = "off" | "4" | "8" | "turbo2" | "turbo4";
+export type KvQuant = "off" | "4" | "8" | "sym8gs16";
 export type LogLevel = "debug" | "info" | "warn" | "error";
 export type BindHost = "127.0.0.1" | "0.0.0.0";
 

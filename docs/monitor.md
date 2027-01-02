@@ -31,7 +31,9 @@ the rail still opens it.
 - **Tiles**: requests served, tokens generated, prefill and decode tok/s,
   cache efficiency, memory, RAM cache and SSD cache. The cache tiles draw
   a bar against the engine's per-model budgets (the RAM one times the
-  resident chat models, the only ones with a prefix cache), read from its launchd
+  resident chat models, the only ones with a prefix cache, the SSD one
+  times those and one more that the other models' directories share),
+  read from its launchd
   plist when the engine is local or given with `--hot-cache-max` and
   `--disk-cache-max`. A value with nothing behind it (no request in the
   range, a probe that needs a local engine) is a dimmed dash; counts stay

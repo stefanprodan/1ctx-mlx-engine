@@ -93,6 +93,17 @@ arguments may not repeat a field above or name `--serve`, `--metrics`,
 `--host`, `--port`, `--model-dir`, `--log-file`, `--api-key` or
 `--api-key-env`.
 
+A size is a number with its unit, `16GB` or `512MB`, or `off`. A bare number
+is refused, because mlx-serve read it as bytes before 27.1 and reads it as GB
+since.
+
+mlx-serve answers 403 to a web page it does not know. Pages on this Mac and
+its own console opened by an IP address, a short host name or a `.local` or
+`.lan` name are known. To open the console by a full domain name (Tailscale's
+`*.ts.net` included), or to call the engine from a web app served elsewhere,
+add `--allow-origins http://<name>:11234` or the app's origin to the extra
+arguments. Other clients, 1ctx-mlx-engine's pages included, are not affected.
+
 A hand edit to the LaunchAgent is overwritten by the next Apply.
 
 ## Logs
